@@ -1,0 +1,6 @@
+{
+  "name": "Sparkle & Sort",
+  "description": "A cute, sparkly educational platform for waste segregation and recycling.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

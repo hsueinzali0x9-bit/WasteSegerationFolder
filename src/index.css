@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Poppins:wght@300;400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-bg-pink: #FFF5F8;
+  --color-pastel-pink: #FFD1DC;
+  --color-hot-pink: #FF69B4;
+  --color-holo-purple: #E6E6FA;
+  --color-sparkle-white: #ffffff;
+  --shadow-pink: 0 15px 30px rgba(255, 105, 180, 0.25);
+}
+
+@layer utilities {
+  .pink-glow {
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+  }
+  
+  .btn-gradient {
+    background: linear-gradient(135deg, #FF69B4, #FF85B2);
+  }
+
+  .glitter-pattern {
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px), radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+  }
+  
+  .bg-glitter-purple {
+    background: linear-gradient(135deg, #9b5de5, #f15bb5);
+  }
+  
+  .holographic-bg {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 25%, #e879f9 50%, #fbcfe8 75%, #fdf2f8 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  .sparkle-border {
+    position: relative;
+    border-radius: 1rem;
+    padding: 1px;
+    background: linear-gradient(135deg, #f472b6, #e879f9, #ffffff, #f472b6);
+    background-size: 300% 300%;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  .sparkle-effect::after {
+    content: "✨";
+    position: absolute;
+    animation: sparkleAni 2s linear infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes sparkleAni {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(244, 114, 182, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.7); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+.glitter-grid {
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom scrollbar for cute look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fdf2f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #f472b6;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #db2777;
+}
